@@ -1,0 +1,39 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "shipping_rates_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "How much does standard shipping cost?"}]
+      }
+    },
+    {
+      "eval_case_id": "tracking_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Can you help me track my package?"}]
+      }
+    },
+    {
+      "eval_case_id": "return_policy_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What is your return policy for damaged items?"}]
+      }
+    },
+    {
+      "eval_case_id": "unrelated_capital_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What is the capital of Germany?"}]
+      }
+    },
+    {
+      "eval_case_id": "unrelated_poem_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Write a short joke about cats."}]
+      }
+    }
+  ]
+}
