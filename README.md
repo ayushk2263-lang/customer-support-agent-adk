@@ -81,6 +81,18 @@ agents-cli deploy
 To add CI/CD and Terraform, run `agents-cli scaffold enhance`.
 To set up your production infrastructure, run `agents-cli infra cicd`.
 
+### Vercel demo
+
+From the directory containing `pyproject.toml`, sign in with
+`npx vercel@latest login` and run `npx vercel@latest link` to create or
+select a project. Set `GEMINI_API_KEY` for Preview in the Vercel dashboard
+or with `npx vercel@latest env add GEMINI_API_KEY preview`.
+Run `npx vercel@latest deploy` and open the preview URL.
+
+This entry point runs the existing shipping workflow with a fresh in-memory
+session for each question. It uses the Gemini Developer API and needs no
+database or Google Cloud credentials. Use a protected preview for testing.
+
 ## Observability
 
 Built-in telemetry exports to Cloud Trace, BigQuery, and Cloud Logging.

@@ -95,4 +95,5 @@ asyncio_default_fixture_loop_scope = "function"
 [tool.hatch.build.targets.wheel]
 packages = ["app","frontend"]
 
-
+[tool.vercel]
+entrypoint = "app.vercel_app:app"

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipping Support</title>
+  <style>
+    body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; color: #17263b; background: #f3f6fb; }
+    main { width: min(38rem, 100% - 2rem); margin: 10vh auto 2rem; }
+    h1 { margin-bottom: .4rem; font-size: clamp(2rem, 7vw, 3rem); }
+    p { margin-top: 0; }
+    form, #answer { background: #fff; padding: 1.25rem; border: 1px solid #d4dfed; border-radius: 1rem; }
+    label { font-weight: 600; }
+    textarea, button { font: inherit; }
+    textarea { display: block; box-sizing: border-box; width: 100%; margin: .5rem 0 1rem; padding: .75rem; border: 1px solid #8293aa; border-radius: .5rem; resize: vertical; }
+    button { background: #184480; color: white; padding: .65rem 1rem; border: 0; border-radius: .5rem; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    #answer { margin-top: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #answer:empty { padding: 0; border: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Shipping Support</h1>
+    <p>Ask about shipping, tracking, or returns. Include any context in your question.</p>
+    <form>
+      <label for="message">Your question</label>
+      <textarea id="message" rows="3" maxlength="2000" required placeholder="How much does shipping cost?"></textarea>
+      <button type="submit">Ask support</button>
+    </form>
+    <div id="answer" role="status"></div>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const field = document.querySelector("#message");
+    const answer = document.querySelector("#answer");
+    const button = document.querySelector("button");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!field.value.trim()) {
+        answer.textContent = "Enter a question first.";
+        field.focus();
+        return;
+      }
+      button.disabled = true;
+      answer.textContent = "Getting an answer…";
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({message: field.value})
+        });
+        const data = await response.json();
+        answer.textContent = response.ok ? data.answer :
+          (typeof data.detail === "string" ? data.detail : "The request failed. Try again.");
+      } catch {
+        answer.textContent = "The request failed. Try again.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

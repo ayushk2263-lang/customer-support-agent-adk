@@ -33,13 +33,17 @@ from pydantic import BaseModel, Field
 # Try to initialize GCP credentials for Vertex AI.
 # If credentials are not found, default to Google AI Studio (using GEMINI_API_KEY).
 project_id = None
-try:
-    _, project_id = google.auth.default()
-    if project_id:
-        os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
-        os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
-        os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
-except DefaultCredentialsError:
+if os.getenv("VERCEL") != "1":
+    try:
+        _, project_id = google.auth.default()
+    except DefaultCredentialsError:
+        pass
+
+if project_id:
+    os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
+    os.environ["GOOGLE_CLOUD_LOCATION"] = "global"
+    os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "True"
+else:
     os.environ["GOOGLE_GENAI_USE_VERTEXAI"] = "False"
 
 # Configure the Gemini model
