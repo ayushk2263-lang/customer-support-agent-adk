@@ -122,6 +122,13 @@ Add screenshots here after uploading them to the repository.
 
 ---
 
+
+## 📸 Screenshots
+<img width="855" height="892" alt="image" src="https://github.com/user-attachments/assets/e96a9942-ce7f-40c1-9f11-f1c45a409998" />
+
+---
+
+
 ## 🏗️ System Architecture
 
 ```mermaid
